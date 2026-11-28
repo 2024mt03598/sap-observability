@@ -34,7 +34,7 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: "More than 90% of dialog work processes are running on {{ $labels.instance }}"
+          summary: "More than 90% of batch work processes are running on {{ $labels.instance }}"
 
       - alert: SapDispatcherQueueBacklog
         expr: sapcontrol_queue_now{type="DIA"} > 50
