@@ -234,8 +234,8 @@
     {
       "id": 4,
       "type": "stat",
-      "title": "APP | Update queue (proxy)",
-      "description": "Only a proxy: requests waiting in the update dispatcher queue. Cancelled (V2) updates and a delay over 30 minutes need SM13 data. Shows 'No data' until the data source described in the last row exists.",
+      "title": "APP | Update queue ",
+      "description": "Alert at 100%: background chain halts. Source: ABAPGetWPTable (SM50).",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -253,7 +253,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(sapcontrol_queue_now{instance=~\"$instance\",type=~\"UPD|UP2\"})",
+          "expr": "100 * (sum(sapcontrol_abap_workprocesses{instance=~\"$instance\",type=~\"UPD|UP2\",status!=\"Wait\"}) or vector(0)) / sum(sapcontrol_abap_workprocesses{instance=~\"$instance\",type=~\"UPD|UP2\"})",
           "legendFormat": "UPD+UP2 queue"
         }
       ],
