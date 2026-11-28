@@ -46,8 +46,8 @@ groups:
         annotations:
           summary: "Oracle DB is down on {{ $labels.instance }}"
       - alert: OracleMetricsMissing
-        expr: absent(oracledb_up)
-        for: 2m
+        expr: absent(oracledb_up{instance="r3server"}) and on (instance)((time() - timestamp(up{job="alloy", instance="r3server"})) < 120)
+        for: 10m
         labels:
           severity: critical
         annotations:
