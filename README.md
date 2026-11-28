@@ -1,3 +1,4 @@
+
 ## Startup  Sequence  (SAP , DB , Exporters)
 
 Start SAP systems : 
@@ -35,17 +36,17 @@ systemctl start prometheus-sap_host_exporter@D00
 
 systemctl status prometheus-sap_host_exporter@D00 
 
-  
-
 # 2. Start Oracle DB Exporter 
 
 sudo systemctl start oracle-db-exporter 
 
-sudo systemctl status oracle-db-exporter 
+sudo systemctl status oracle-db-exporter
 
-  
-
-# 3. Start Alloy 
+# 3. Start Custom SAP Control Exporter 
+sudo systemctl status  sapcontrol-exporter.service
+sudo systemctl start  sapcontrol-exporter.service
+ 
+# 4. Start Alloy 
 
 sudo systemctl start alloy --no-pager 
 
@@ -71,13 +72,11 @@ sudo systemctl status oracle-db-exporter
 
 systemctl stop prometheus-sap_host_exporter@D00 
 systemctl status prometheus-sap_host_exporter@D00 
-
-Summary 
-
-
-
+# 4.  Stop Custom SAP Control Exporter 
+sudo systemctl status  sapcontrol-exporter.service
+sudo systemctl start  sapcontrol-exporter.service
+ 
 ## Stop SAP systems : 
-
   
 # 1>  Stop SAP systems. 
 
