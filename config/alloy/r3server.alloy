@@ -40,6 +40,11 @@ prometheus.scrape "default" {
         instance    = constants.hostname,
         __address__ = "127.0.0.1:9681",
       },
+      {
+        job         = "sapcontrol_exporter_ascs",
+        instance    = constants.hostname,
+        __address__ = "127.0.0.1:9682",
+      },
     ],
   )
 
