@@ -19,7 +19,7 @@ groups:
           summary: "SAP process {{ $labels.name }} is {{ $labels.textstatus }} on {{ $labels.instance }}"
       - alert: SapDialogWorkProcessesBusy
         expr: |
-          sum by (instance, sap_instance_nr) (sapcontrol_abap_workprocesses{type="DIA", status!="Waiting"})
+          sum by (instance, sap_instance_nr) (sapcontrol_abap_workprocesses{type="DIA", status!="Wait"})
             / sum by (instance, sap_instance_nr) (sapcontrol_abap_workprocesses{type="DIA"}) > 0.9
         for: 1m
         labels:
@@ -28,7 +28,7 @@ groups:
           summary: "More than 90% of dialog work processes are running on {{ $labels.instance }}"
       - alert: SapBatchWorkProcessesBusy
         expr: |
-          sum by (instance, sap_instance_nr) (sapcontrol_abap_workprocesses{type="BTC", status!="Waiting"})
+          sum by (instance, sap_instance_nr) (sapcontrol_abap_workprocesses{type="BTC", status!="Wait"})
             / sum by (instance, sap_instance_nr) (sapcontrol_abap_workprocesses{type="BTC"}) > 0.9
         for: 1m
         labels:
