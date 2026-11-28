@@ -26,6 +26,15 @@ groups:
           severity: warning
         annotations:
           summary: "More than 90% of dialog work processes are running on {{ $labels.instance }}"
+      - alert: SapUpdateWorkProcessesBusy
+        expr: |
+          sum by (instance, sap_instance_nr) (sapcontrol_abap_workprocesses{type=~"UPD|UP2", status!="Wait"})
+            / sum by (instance, sap_instance_nr) (sapcontrol_abap_workprocesses{type=~"UPD|UP2"}) > 0.9
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "More than 90% of dialog work processes are running on {{ $labels.instance }}"
       - alert: SapBatchWorkProcessesBusy
         expr: |
           sum by (instance, sap_instance_nr) (sapcontrol_abap_workprocesses{type="BTC", status!="Wait"})
