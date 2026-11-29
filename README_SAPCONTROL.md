@@ -84,17 +84,4 @@ only if something changed, check that `/metrics` answers, and roll back otherwis
 (it can hold a user name) and is created once by hand.
 
 Order matters for the first rollout: deploy the exporter first, then merge the Alloy change that scrapes port 9681, otherwise `up` for that target is 0.
-
-## Test without SAP
-
-`python3 test_exporter.py` starts `mock_sapstartsrv.py` (canned answers in the documented structures) and checks 25 conditions, including
-that a protected method only fails itself and that mutating methods are refused. It proves the parsing and metric output. It does **not** prove that a real
-sapstartsrv answers the same way.
-
-## Things to verify on the real system (not proven yet)
-
-1. The SOAP namespace `urn:SAPControl`. Check `http://localhost:50013/?wsdl` (`targetNamespace`). Change with `--namespace` if different.
-2. Field formats such as work-process `Cpu` and `Time`. Unparsable values are skipped without errors.
-3. Which methods your kernel and instance support (for example enqueue methods only exist on the instance that runs the enqueue server). Unsupported ones show up as
-   `sapcontrol_method_success 0`; remove them with `SAPCONTROL_SKIP`.
-4. The CCMS tree parent index (assumed to start at 0). The first lines of `--once` output will show if `ccms_node_status` looks sensible.
+ 
