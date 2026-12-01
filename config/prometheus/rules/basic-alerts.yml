@@ -16,7 +16,7 @@ groups:
         annotations:
           summary: "CPU above 85% on {{ $labels.instance }}"
       - alert: HighMemoryUsage
-        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 90
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 80
         for: 1m
         labels:
           severity: warning
