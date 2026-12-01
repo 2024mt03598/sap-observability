@@ -66,4 +66,21 @@ groups:
           severity: warning
         annotations:
           summary: "Enqueue server rejected requests on {{ $labels.instance }}"
-      
+  - name: sap-instance
+    rules:
+      # sapcontrol_process_status: 1 gray (stopped), 2 green, 3 yellow, 4 red. A stopped instance shows GRAY, which the older
+      # rule SapProcessNotGreen (3 or more) does not catch.
+      - alert: SapInstanceDown
+        expr: sapcontrol_process_status{name=~"disp.work|msg_server"} != 2
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: 'SAP instance {{ $labels.sap_instance_nr }} on {{ $labels.instance }} is not running: {{ $labels.name }} is {{ $labels.textstatus }}'
+      - alert: SapKeyProcessStopped
+        expr: sapcontrol_process_status{name=~"igswd_mt|gwrd|icman|enserver|enq_server|sapwebdisp"} == 1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'SAP process {{ $labels.name }} of instance {{ $labels.sap_instance_nr }} on {{ $labels.instance }} is stopped ({{ $labels.textstatus }})'
