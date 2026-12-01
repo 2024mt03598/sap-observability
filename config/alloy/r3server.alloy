@@ -5,6 +5,9 @@ logging {
 // 1. Host System Metrics Exporter
 prometheus.exporter.unix "default" {
   include_exporter_metrics = true
+  textfile {
+    directory = "/var/lib/node_exporter/textfile"
+  }
 }
 
 
