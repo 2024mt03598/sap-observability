@@ -2,7 +2,7 @@ groups:
   - name: basic
     rules:
       - alert: InstanceDown
-        expr: up == 0
+        expr: (up == 0) or ((last_over_time(up[6h]) == 0) unless on (instance, job) up)
         for: 2m
         labels:
           severity: critical
