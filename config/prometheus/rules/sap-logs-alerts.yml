@@ -1,0 +1,83 @@
+# Alerts for the metrics of the SAP log collector (backup return codes and update work process traces).
+# Thresholds marked 'tune' depend on your backup schedule and normal trace noise.
+groups:
+  - name: sap-backup
+    rules:
+      - alert: BackupFailed
+        expr: sap_backup_last_return_code >= 2
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.function }} on {{ $labels.instance }} ended with return code {{ $value }} (2 or more is an error). Check the newest log in /oracle/<SID>/sapbackup or saparch"
+      - alert: BackupFinishedWithWarnings
+        expr: sap_backup_last_return_code == 1
+        for: 5m
+        labels:
+          severity: info
+        annotations:
+          summary: "{{ $labels.function }} on {{ $labels.instance }} finished with warnings (return code 1)"
+      - alert: BackupRecentFailures
+        expr: sap_backup_recent_failed_runs > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value }} of the last runs of {{ $labels.function }} on {{ $labels.instance }} failed (return code 2 or more)"
+      - alert: BRBackupNotRunning   # tune: assumes at least one backup every 48 hours
+        expr: time() - sap_backup_last_run_timestamp_seconds{function="brbackup"} > 48 * 3600
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No finished BRBACKUP run on {{ $labels.instance }} for more than 48 hours"
+      - alert: BRArchiveNotRunning   # tune: assumes archive logs are backed up at least every 12 hours
+        expr: time() - sap_backup_last_run_timestamp_seconds{function="brarchive"} > 12 * 3600
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No finished BRARCHIVE run on {{ $labels.instance }} for more than 12 hours: the archive log filesystem may fill up"
+  - name: sap-update
+    rules:
+      - alert: UpdateTerminated
+        expr: increase(sap_update_trace_matches_total{pattern=~"update_terminated|vb_update"}[10m]) > 0
+        labels:
+          severity: critical
+        annotations:
+          summary: "Update termination or VB_UPDATE message in the trace of work process {{ $labels.wp }} on {{ $labels.instance }} (check SM13)"
+      - alert: UpdateOracleErrors
+        expr: increase(sap_update_trace_matches_total{pattern="ora_error"}[10m]) > 0
+        labels:
+          severity: warning
+        annotations:
+          summary: "ORA- errors in the trace of work process {{ $labels.wp }} on {{ $labels.instance }}"
+      - alert: UpdateRollbackBurst   # tune: ROLLBACK lines can be normal; set the number from your usual level
+        expr: increase(sap_update_trace_matches_total{pattern="rollback"}[10m]) > 20
+        labels:
+          severity: info
+        annotations:
+          summary: "{{ $value }} ROLLBACK lines in 10 minutes in work process {{ $labels.wp }} on {{ $labels.instance }}"
+  - name: sap-log-collector
+    rules:
+      - alert: SapLogCollectorStale
+        expr: time() - sap_log_collector_last_success_timestamp_seconds > 600
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "The SAP log collector has not run for 10 minutes on {{ $labels.instance }} (timer or script problem)"
+      - alert: SapLogFormatNotRecognised
+        expr: sap_log_parse_ok == 0
+        for: 1h
+        labels:
+          severity: info
+        annotations:
+          summary: "The collector cannot read the result of the {{ $labels.source }} logs on {{ $labels.instance }}: check the log format and file patterns"
+      - alert: SapLogDirectoryMissing
+        expr: sap_log_source_ok == 0
+        for: 10m
+        labels:
+          severity: info
+        annotations:
+          summary: "Log location for {{ $labels.source }} not found on {{ $labels.instance }}"
