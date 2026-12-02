@@ -38,7 +38,7 @@ cd /tmp
 
 ./mem_load.sh 600  & 
 
-#Simulation  Services  Alert
+# Simulation  Services  Alert
 
   > Stop the Database 
 
@@ -51,6 +51,16 @@ Login in with user orasre on r3server & execute commands below on sql prompt
   #r3server > sudo su - sreadm
   #r3server > stopsap
 
+# Simulation  Application  Alert
+ 1 > Run SAP Transaction se38 
+ 2 > Run Report RSBDCOS0 
+ 3 > Run command tail -f 
+
+ Scenario 2 
+1 > Run SAP SM37 
+2 > Run 2 instance of  job  :  Z_MY_LONGRUN_JOB
+
+ 
   
   
   
