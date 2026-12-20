@@ -1,0 +1,83 @@
+diagnosticsProfile:
+  bootDiagnostics:
+    enabled: true
+etag: '"102"'
+extensionsTimeBudget: PT1H30M
+fqdns: ''
+hardwareProfile:
+  vmSize: Standard_B2ls_v2
+id: /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/datapipeline_group/providers/Microsoft.Compute/virtualMachines/r3server-tf
+identity:
+  principalId: 4436ad12-ac0d-4750-81e7-9d16c283fe8d
+  tenantId: 7cbf90cf-b4f2-4c84-87df-bdf7797486b5
+  type: SystemAssigned
+location: southeastasia
+macAddresses: 60-45-BD-22-79-51
+name: r3server-tf
+networkProfile:
+  networkInterfaces:
+  - id: /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/datapipeline_group/providers/Microsoft.Network/networkInterfaces/r3server-tf-nic
+    primary: true
+    resourceGroup: datapipeline_group
+osProfile:
+  adminUsername: r3user
+  allowExtensionOperations: true
+  computerName: r3server-tf
+  linuxConfiguration:
+    disablePasswordAuthentication: false
+    patchSettings:
+      assessmentMode: ImageDefault
+      patchMode: ImageDefault
+    provisionVMAgent: true
+    ssh:
+      publicKeys: []
+  requireGuestProvisionSignal: true
+  secrets: []
+powerState: VM running
+priority: Regular
+privateIps: 172.16.0.5
+provisioningState: Succeeded
+publicIps: 172.188.80.23
+resourceGroup: datapipeline_group
+resources:
+- autoUpgradeMinorVersion: true
+  enableAutomaticUpgrade: false
+  id: /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/datapipeline_group/providers/Microsoft.Compute/virtualMachines/r3server-tf/extensions/AADSSHLoginForLinux
+  location: southeastasia
+  name: AADSSHLoginForLinux
+  provisioningState: Succeeded
+  publisher: Microsoft.Azure.ActiveDirectory
+  resourceGroup: datapipeline_group
+  suppressFailures: false
+  tags: {}
+  typeHandlerVersion: '1.0'
+  typePropertiesType: AADSSHLoginForLinux
+securityProfile:
+  securityType: Standard
+storageProfile:
+  dataDisks: []
+  diskControllerType: SCSI
+  imageReference:
+    exactVersion: 2026.06.18
+    offer: sles-15-sp5-basic
+    publisher: suse
+    sku: gen2
+    version: latest
+  osDisk:
+    caching: ReadWrite
+    createOption: FromImage
+    deleteOption: Detach
+    diskSizeGB: 30
+    managedDisk:
+      id: /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/DATAPIPELINE_GROUP/providers/Microsoft.Compute/disks/r3server-tf-osdisk
+      resourceGroup: DATAPIPELINE_GROUP
+      storageAccountType: Standard_LRS
+    name: r3server-tf-osdisk
+    osType: Linux
+    writeAcceleratorEnabled: false
+tags: {}
+timeCreated: '2026-10-10T13:40:57.2084488+00:00'
+type: Microsoft.Compute/virtualMachines
+vmId: 44212df0-e92d-424f-86d7-8566a4eec3b3
+zones:
+- '2'
