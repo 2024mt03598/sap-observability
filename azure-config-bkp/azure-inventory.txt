@@ -1,0 +1,130 @@
+== subscription ==
+environmentName: AzureCloud
+homeTenantId: 7cbf90cf-b4f2-4c84-87df-bdf7797486b5
+id: cedc5e01-c693-4b4e-8ccb-ce00f973a598
+isDefault: true
+managedByTenants: []
+name: Azure for Students
+state: Enabled
+tenantId: 7cbf90cf-b4f2-4c84-87df-bdf7797486b5
+user:
+  cloudShellID: true
+  name: live.com#abhinav_tyagi@outlook.com
+  type: user
+== resource groups ==
+Name                Location       Status
+------------------  -------------  ---------
+datapipeline_group  centralindia   Succeeded
+NetworkWatcherRG    southeastasia  Succeeded
+loginvm_group       eastasia       Succeeded
+== resources in datapipeline_group ==
+Name                                                       ResourceGroup       Location       Type                                                   Status
+---------------------------------------------------------  ------------------  -------------  -----------------------------------------------------  ---------
+datapipelinserver-nsg                                      datapipeline_group  southeastasia  Microsoft.Network/networkSecurityGroups                Succeeded
+vnet-southeastasia                                         datapipeline_group  southeastasia  Microsoft.Network/virtualNetworks                      Succeeded
+datapipelineserver-nsg                                     datapipeline_group  southeastasia  Microsoft.Network/networkSecurityGroups                Succeeded
+vnet-southeastasia-1                                       datapipeline_group  southeastasia  Microsoft.Network/virtualNetworks                      Succeeded
+r3server3-vnet                                             datapipeline_group  eastasia       Microsoft.Network/virtualNetworks                      Succeeded
+r3server3-nsg                                              datapipeline_group  eastasia       Microsoft.Network/networkSecurityGroups                Succeeded
+r3server-nsg                                               datapipeline_group  southeastasia  Microsoft.Network/networkSecurityGroups                Succeeded
+r3server54_z2                                              datapipeline_group  southeastasia  Microsoft.Network/networkInterfaces                    Succeeded
+r3server                                                   datapipeline_group  southeastasia  Microsoft.Compute/virtualMachines                      Succeeded
+r3server_OsDisk_1_30034587164848a4a5a956fe4671510c         DATAPIPELINE_GROUP  southeastasia  Microsoft.Compute/disks                                Succeeded
+r3mediastorage                                             datapipeline_group  southeastasia  Microsoft.Storage/storageAccounts                      Succeeded
+privatelink.file.core.windows.net                          datapipeline_group  global         Microsoft.Network/privateDnsZones                      Succeeded
+privatelink.file.core.windows.net/b7cnqgfral54c            datapipeline_group  global         Microsoft.Network/privateDnsZones/virtualNetworkLinks  Succeeded
+vault-mqk64sl4                                             datapipeline_group  southeastasia  Microsoft.RecoveryServices/vaults                      Succeeded
+r3server/AADSSHLoginForLinux                               datapipeline_group  southeastasia  Microsoft.Compute/virtualMachines/extensions           Succeeded
+pip-vnet-southeastasia-southeastasia-snet-southeastasia-1  datapipeline_group  southeastasia  Microsoft.Network/publicIPAddresses                    Succeeded
+loginvm-nsg                                                datapipeline_group  eastasia       Microsoft.Network/networkSecurityGroups                Succeeded
+vnet-eastasia-1                                            datapipeline_group  eastasia       Microsoft.Network/virtualNetworks                      Succeeded
+vnet-southeastasia-bastion                                 datapipeline_group  southeastasia  Microsoft.Network/bastionHosts                         Succeeded
+r3server/enablevmAccess                                    datapipeline_group  southeastasia  Microsoft.Compute/virtualMachines/extensions           Succeeded
+r3server-tf-nsg                                            datapipeline_group  southeastasia  Microsoft.Network/networkSecurityGroups                Succeeded
+r3server-tf-ip                                             datapipeline_group  southeastasia  Microsoft.Network/publicIPAddresses                    Succeeded
+r3server-tf-nic                                            datapipeline_group  southeastasia  Microsoft.Network/networkInterfaces                    Succeeded
+r3server-tf                                                datapipeline_group  southeastasia  Microsoft.Compute/virtualMachines                      Succeeded
+r3server-tf-osdisk                                         datapipeline_group  southeastasia  Microsoft.Compute/disks                                Succeeded
+r3server-tf/AADSSHLoginForLinux                            datapipeline_group  southeastasia  Microsoft.Compute/virtualMachines/extensions           Succeeded
+2024mt03598                                                datapipeline_group  southeastasia  Microsoft.Storage/storageAccounts                      Succeeded
+== all resources in subscription ==
+Name                                                       ResourceGroup       Location       Type                                                   Status
+---------------------------------------------------------  ------------------  -------------  -----------------------------------------------------  ---------
+datapipelinserver-nsg                                      datapipeline_group  southeastasia  Microsoft.Network/networkSecurityGroups                Succeeded
+vnet-southeastasia                                         datapipeline_group  southeastasia  Microsoft.Network/virtualNetworks                      Succeeded
+datapipelineserver-nsg                                     datapipeline_group  southeastasia  Microsoft.Network/networkSecurityGroups                Succeeded
+vnet-southeastasia-1                                       datapipeline_group  southeastasia  Microsoft.Network/virtualNetworks                      Succeeded
+r3server3-vnet                                             datapipeline_group  eastasia       Microsoft.Network/virtualNetworks                      Succeeded
+r3server3-nsg                                              datapipeline_group  eastasia       Microsoft.Network/networkSecurityGroups                Succeeded
+r3server-nsg                                               datapipeline_group  southeastasia  Microsoft.Network/networkSecurityGroups                Succeeded
+r3server54_z2                                              datapipeline_group  southeastasia  Microsoft.Network/networkInterfaces                    Succeeded
+r3server                                                   datapipeline_group  southeastasia  Microsoft.Compute/virtualMachines                      Succeeded
+r3server_OsDisk_1_30034587164848a4a5a956fe4671510c         DATAPIPELINE_GROUP  southeastasia  Microsoft.Compute/disks                                Succeeded
+r3mediastorage                                             datapipeline_group  southeastasia  Microsoft.Storage/storageAccounts                      Succeeded
+privatelink.file.core.windows.net                          datapipeline_group  global         Microsoft.Network/privateDnsZones                      Succeeded
+privatelink.file.core.windows.net/b7cnqgfral54c            datapipeline_group  global         Microsoft.Network/privateDnsZones/virtualNetworkLinks  Succeeded
+vault-mqk64sl4                                             datapipeline_group  southeastasia  Microsoft.RecoveryServices/vaults                      Succeeded
+r3server/AADSSHLoginForLinux                               datapipeline_group  southeastasia  Microsoft.Compute/virtualMachines/extensions           Succeeded
+pip-vnet-southeastasia-southeastasia-snet-southeastasia-1  datapipeline_group  southeastasia  Microsoft.Network/publicIPAddresses                    Succeeded
+loginvm-nsg                                                datapipeline_group  eastasia       Microsoft.Network/networkSecurityGroups                Succeeded
+vnet-eastasia-1                                            datapipeline_group  eastasia       Microsoft.Network/virtualNetworks                      Succeeded
+vnet-southeastasia-bastion                                 datapipeline_group  southeastasia  Microsoft.Network/bastionHosts                         Succeeded
+r3server/enablevmAccess                                    datapipeline_group  southeastasia  Microsoft.Compute/virtualMachines/extensions           Succeeded
+r3server-tf-nsg                                            datapipeline_group  southeastasia  Microsoft.Network/networkSecurityGroups                Succeeded
+r3server-tf-ip                                             datapipeline_group  southeastasia  Microsoft.Network/publicIPAddresses                    Succeeded
+r3server-tf-nic                                            datapipeline_group  southeastasia  Microsoft.Network/networkInterfaces                    Succeeded
+r3server-tf                                                datapipeline_group  southeastasia  Microsoft.Compute/virtualMachines                      Succeeded
+r3server-tf-osdisk                                         datapipeline_group  southeastasia  Microsoft.Compute/disks                                Succeeded
+r3server-tf/AADSSHLoginForLinux                            datapipeline_group  southeastasia  Microsoft.Compute/virtualMachines/extensions           Succeeded
+2024mt03598                                                datapipeline_group  southeastasia  Microsoft.Storage/storageAccounts                      Succeeded
+NetworkWatcher_southeastasia                               NetworkWatcherRG    southeastasia  Microsoft.Network/networkWatchers                      Succeeded
+NetworkWatcher_eastasia                                    NetworkWatcherRG    eastasia       Microsoft.Network/networkWatchers                      Succeeded
+Application Insights Smart Detection                       NetworkWatcherRG    global         microsoft.insights/actiongroups                        Succeeded
+loginvm-nsg                                                loginvm_group       eastasia       Microsoft.Network/networkSecurityGroups                Succeeded
+vnet-eastasia-2                                            loginvm_group       eastasia       Microsoft.Network/virtualNetworks                      Succeeded
+== VMs ==
+Name         ResourceGroup       PowerState    PublicIps       Fqdns    Location       Zones
+-----------  ------------------  ------------  --------------  -------  -------------  -------
+r3server     datapipeline_group  VM running    20.205.155.178           southeastasia  2
+r3server-tf  datapipeline_group  VM running    172.188.80.23            southeastasia  2
+== disks ==
+Name                                                Sku           State
+--------------------------------------------------  ------------  --------
+r3server-tf-osdisk                                  Standard_LRS  Attached
+r3server_OsDisk_1_30034587164848a4a5a956fe4671510c  Standard_LRS  Attached
+== public IPs ==
+Name                                                       ResourceGroup       Location       Zones    Address         IdleTimeoutInMinutes    ProvisioningState
+---------------------------------------------------------  ------------------  -------------  -------  --------------  ----------------------  -------------------
+pip-vnet-southeastasia-southeastasia-snet-southeastasia-1  datapipeline_group  southeastasia           20.205.155.178  4                       Succeeded
+r3server-tf-ip                                             datapipeline_group  southeastasia  2        172.188.80.23   4                       Succeeded
+== NSG rules ==
+Name                      ResourceGroup       Priority    SourcePortRanges    SourceAddressPrefixes    SourceASG    Access    Protocol    Direction    DestinationPortRanges    DestinationAddressPrefixes    DestinationASG
+------------------------  ------------------  ----------  ------------------  -----------------------  -----------  --------  ----------  -----------  -----------------------  ----------------------------  ----------------
+Allow-SSH-and-Monitoring  datapipeline_group  1001        *                   *                        None         Allow     Tcp         Inbound      9090 22 3000 9093        *                             None
+== VNets ==
+Name                  ResourceGroup       Location       NumSubnets    Prefixes       DnsServers    DDOSProtection    VMProtection
+--------------------  ------------------  -------------  ------------  -------------  ------------  ----------------  --------------
+r3server3-vnet        datapipeline_group  eastasia       1             10.0.0.0/16                  False
+vnet-eastasia-1       datapipeline_group  eastasia       1             172.16.0.0/16                False
+vnet-southeastasia    datapipeline_group  southeastasia  1             172.16.0.0/16                False
+vnet-southeastasia-1  datapipeline_group  southeastasia  1             172.17.0.0/16                False
+== subnets ==
+Name                  PrivateEndpointNetworkPolicies    PrivateLinkServiceNetworkPolicies    ProvisioningState    ResourceGroup
+--------------------  --------------------------------  -----------------------------------  -------------------  ------------------
+snet-southeastasia-1  Disabled                          Enabled                              Succeeded            datapipeline_group
+== storage accounts ==
+AccessTier    AllowBlobPublicAccess    AllowCrossTenantDelegationSas    AllowCrossTenantReplication    CreationTime                      EnableHttpsTrafficOnly    Kind         Location       MinimumTlsVersion    Name            PrimaryLocation    ProvisioningState    ResourceGroup       StatusOfPrimary    AllowSharedKeyAccess    DefaultToOAuthAuthentication    DnsEndpointType    LargeFileSharesState    PublicNetworkAccess
+------------  -----------------------  -------------------------------  -----------------------------  --------------------------------  ------------------------  -----------  -------------  -------------------  --------------  -----------------  -------------------  ------------------  -----------------  ----------------------  ------------------------------  -----------------  ----------------------  ---------------------
+Hot           False                    False                            False                          2026-10-10T14:47:44.933205+00:00  True                      StorageV2    southeastasia  TLS1_2               2024mt03598     southeastasia      Succeeded            datapipeline_group  available
+              False                    False                            False                          2026-06-18T23:44:37.692707+00:00  True                      FileStorage  southeastasia  TLS1_2               r3mediastorage  southeastasia      Succeeded            datapipeline_group  available          True                    False                           Standard           Enabled                 Enabled
+== role assignments ==
+Principal                                                           Role                                 Scope
+------------------------------------------------------------------  -----------------------------------  ---------------------------------------------------------------------------------------------------------------------------------------------
+abhinav_tyagi_outlook.com#EXT#@abhinavtyagioutlook.onmicrosoft.com  Owner                                /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598
+abhinav_tyagi_outlook.com#EXT#@abhinavtyagioutlook.onmicrosoft.com  Foundry User                         /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598
+abhinav_tyagi_outlook.com#EXT#@abhinavtyagioutlook.onmicrosoft.com  Foundry User                         /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/NetworkWatcherRG
+abhinav_tyagi_outlook.com#EXT#@abhinavtyagioutlook.onmicrosoft.com  Virtual Machine Administrator Login  /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourcegroups/datapipeline_group/providers/Microsoft.Compute/virtualMachines/r3server
+f4e54c55-b788-415c-9324-5edf2b02a48c                                Contributor                          /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/datapipeline_group
+f4e54c55-b788-415c-9324-5edf2b02a48c                                Storage Blob Data Contributor        /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/datapipeline_group/providers/Microsoft.Storage/storageAccounts/2024mt03598
+abhinav_tyagi_outlook.com#EXT#@abhinavtyagioutlook.onmicrosoft.com  Storage Blob Data Contributor        /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/datapipeline_group/providers/Microsoft.Storage/storageAccounts/2024mt03598
+== locks ==
