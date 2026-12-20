@@ -1,0 +1,258 @@
+== host ==
+r3server
+ 09:49:40  up   0:50,  1 user,  load average: 0.05, 0.02, 0.00
+NAME="SLES"
+VERSION="15-SP5"
+VERSION_ID="15.5"
+== disks ==
+Filesystem      Size  Used Avail Use% Mounted on
+devtmpfs        4.0M     0  4.0M   0% /dev
+tmpfs           2.0G     0  2.0G   0% /dev/shm
+tmpfs           782M   17M  765M   3% /run
+/dev/sda4       127G  105G   23G  83% /
+/dev/sda3      1014M  114M  901M  12% /boot
+/dev/loop0      5.0G  1.6G  3.4G  32% /oracle/SRE/oraarch
+/dev/sda2       512M  3.2M  509M   1% /boot/efi
+tmpfs           391M     0  391M   0% /run/user/1000
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0    7:0    0     5G  0 loop /oracle/SRE/oraarch
+sda      8:0    0   128G  0 disk 
+├─sda1   8:1    0     2M  0 part 
+├─sda2   8:2    0   512M  0 part /boot/efi
+├─sda3   8:3    0     1G  0 part /boot
+└─sda4   8:4    0 126.5G  0 part /
+== listening ports ==
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                   
+LISTEN 0      5          127.0.0.1:9681       0.0.0.0:*    users:(("python3",pid=1770,fd=3))        
+LISTEN 0      5          127.0.0.1:9682       0.0.0.0:*    users:(("python3",pid=1767,fd=3))        
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1794,fd=3))           
+LISTEN 0      4096       127.0.0.1:12345      0.0.0.0:*    users:(("alloy",pid=1761,fd=7))          
+LISTEN 0      20           0.0.0.0:50013      0.0.0.0:*    users:(("sapstartsrv",pid=1725,fd=9))    
+LISTEN 0      20           0.0.0.0:50014      0.0.0.0:*    users:(("sapstartsrv",pid=1725,fd=12))   
+LISTEN 0      20           0.0.0.0:50113      0.0.0.0:*    users:(("sapstartsrv",pid=1727,fd=9))    
+LISTEN 0      20           0.0.0.0:50114      0.0.0.0:*    users:(("sapstartsrv",pid=1727,fd=12))   
+LISTEN 0      20           0.0.0.0:1128       0.0.0.0:*    users:(("sapstartsrv",pid=2215,fd=19))   
+LISTEN 0      20           0.0.0.0:1129       0.0.0.0:*    users:(("sapstartsrv",pid=2215,fd=21))   
+LISTEN 0      4096               *:9680             *:*    users:(("sap_host_export",pid=2398,fd=3))
+LISTEN 0      128             [::]:22            [::]:*    users:(("sshd",pid=1794,fd=4))           
+== services ==
+  alloy.service                                               loaded    active     running         Vendor-agnostic OpenTelemetry Collector distribution with p
+rogrammable pipelines
+  oracle-db-exporter.service                                  loaded    activating start-pre start Oracle DB Exporter for Prometheus
+  prometheus-sap_host_exporter@D00.service                    loaded    active     running         Prometheus exporter for Netweaver clusters metrics
+  sapcontrol-exporter-ascs.service                            loaded    active     running         SAPControl Prometheus exporter
+  sapcontrol-exporter.service                                 loaded    active     running         SAPControl Prometheus exporter
+  saphostagent.service                                        loaded    active     running         SAP Host Agent
+== unit files ==
+oracle-SRE-oraarch.mount                  generated       -
+alloy.service                             enabled         disabled
+oracle-db-exporter.service                enabled         disabled
+prometheus-sap_host_exporter@.service     indirect        disabled
+sapcontrol-exporter-ascs.service          enabled         disabled
+sapcontrol-exporter.service               enabled         disabled
+saphostagent.service                      enabled         disabled
+sapinit.service                           generated       -
+== versions ==
+oracledb_exporter: error: flag provided but not defined: -version
+
+----- /etc/alloy/config.alloy
+logging {
+  level = "info"
+}
+
+// 1. Host System Metrics Exporter
+prometheus.exporter.unix "default" {
+  include_exporter_metrics = true
+}
+
+// 3. Remote Write Destination: Prometheus on the observability VM
+prometheus.remote_write "central_backend" {
+  endpoint {
+    url = "http://172.16.0.5:9090/api/v1/write"
+  }
+}
+
+// 4. Scrape Pipeline
+prometheus.scrape "default" {
+  targets = array.concat(
+    prometheus.exporter.unix.default.targets,
+    [
+      {
+        job         = "alloy",
+        instance    = constants.hostname,
+        __address__ = "127.0.0.1:12345",
+      },
+      {
+        job         = "sap_host_exporter",
+        instance    = constants.hostname,
+        __address__ = "127.0.0.1:9680",
+              },
+      {
+        job         = "oracle_db_exporter",
+        instance    = constants.hostname,
+        __address__ = "127.0.0.1:9161",
+      },
+      {
+        job         = "sapcontrol_exporter",
+        instance    = constants.hostname,
+        __address__ = "127.0.0.1:9681",
+      },
+      {
+        job         = "sapcontrol_exporter_ascs",
+        instance    = constants.hostname,
+        __address__ = "127.0.0.1:9682",
+      },
+    ],
+  )
+
+  forward_to = [prometheus.remote_write.central_backend.receiver]
+}
+
+----- /etc/oracle-db-exporter/config.yaml
+listenAddress: ":9161"
+metricsPath: "/metrics"
+
+databases:
+  default:
+    username: "oracle_exporter"
+    password: ****
+    url: "127.0.0.1:1521/SRE"
+metrics:
+  default: "/etc/oracle-db-exporter/default-metrics.yaml"
+
+----- /etc/sap_host_exporter/ASC01.yaml
+address: "0.0.0.0"
+port: "9680"
+log-level: "info"
+sap-control-url: "localhost:50113"
+sap-control-user: "sreadm"   
+sap-control-password: ****
+sap-control-uds: ""
+
+----- /etc/sap_host_exporter/ASCS01.yaml
+address: "0.0.0.0"
+port: "9681"  # Use a different port so it doesn't conflict with 9680
+log-level: "info"
+sap-control-url: ""
+sap-control-user: ""   
+sap-control-password: ****
+sap-control-uds: "/tmp/.sapstream50113"  # Point to the ASCS socket
+
+----- /etc/sap_host_exporter/D00.yaml
+address: "0.0.0.0"
+port: "9680"
+log-level: "info"
+sap-control-url: "localhost:50013"
+sap-control-user: "sreadm"   
+sap-control-password: ****
+sap-control-uds: ""
+----- /etc/sap_host_exporter/default.yaml
+## Example configuration ##
+# The values displayed below are the defaults, used in case no configuration is provided.
+
+# The listening TCP/IP address and port.
+address: "0.0.0.0"
+port: "9680"
+
+# The log level.
+#
+# Possible values, from less to most verbose: error, warn, info, debug.
+log-level: "info"
+
+# The url of the SAPControl web service.
+#
+# Per SAP conventions, the port should usually be 5<instance number>13 for HTTP and 5<instance number>14 for HTTPS.
+# More info at https://www.sap.com/documents/2016/09/0a40e60d-8b7c-0010-82c7-eda71af511fa.html
+#
+# The default value will try to connect locally to instance number 00, without TLS.
+sap-control-url: "localhost:50013"
+
+# HTTP Basic Authentication credentials for the SAPControl web service, e.g. <sid>adm user and password.
+#
+# These are empty by default, which will cause the exporter to gracefully fail at collecting most metrics.
+# Make sure this file's permissions are set to 600.
+#
+# It is strongly suggested to use the TLS endpoint when using this authentication scheme.
+sap-control-user: ""
+sap-control-password: ****
+
+# The path to a Unix Domain Socket to access SAPControl locally.
+#
+# This is usually /tmp/.sapstream5<instance number>13
+#
+# If this is specified, sap-control-url setting will be ignored.
+# UDS connection doesn't require authentication
+sap-control-uds: ""
+
+----- /etc/sap_host_exporter/old1_D00.yaml
+address: "0.0.0.0"
+port: "9680"
+log-level: "info"
+sap-control-uds: "/tmp/.sapstream50013"
+
+# Direct the exporter to read your generated sapcontrol metrics
+textfile-directory: "/var/lib/sap_host_exporter"
+
+----- /etc/systemd/system/oracle-db-exporter.service.d/wait-for-oracle.conf
+
+[Service]
+
+ExecStartPre=/bin/bash -c 'for i in $$(seq 1 90); do (echo > /dev/tcp/127.0.0.1/1521) 2>/dev/null && exit 0; sleep 10; done; exit 1'
+
+TimeoutStartSec=1000
+
+Restart=on-failure
+
+RestartSec=30
+
+----- /etc/systemd/system/prometheus-sap_host_exporter@.service.d/wait-for-sap.conf
+
+[Unit]
+StartLimitIntervalSec=0
+
+[Service]
+
+RestartSec=15
+
+ExecStartPre=/bin/bash -c 'for i in $$(seq 1 90); do (echo > /dev/tcp/127.0.0.1/50013) 2>/dev/null && exit 0; sleep 10; done; exit 1'
+
+TimeoutStartSec=1000
+
+Restart=on-failure
+
+----- /etc/systemd/system/oracle-db-exporter.service
+[Unit]
+Description=Oracle DB Exporter for Prometheus
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Environment="DATA_SOURCE_NAME=oracle_exporter/HP1nv3nt123@127.0.0.1:1521/SRE"
+Environment="LD_LIBRARY_PATH=/oracle/client/19/instantclient_19000"
+Environment="ORACLE_HOME=/oracle/client/19/instantclient_19000"
+ExecStart=/usr/local/bin/oracledb_exporter --config.file=/etc/oracle-db-exporter/config.yaml 
+Restart=always
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+
+----- /etc/systemd/system/sapcontrol-exporter.service
+[Unit]
+Description=SAPControl Prometheus exporter
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Settings live in /etc/sapcontrol-exporter.env (see sapcontrol-exporter.env.example). The file is optional.
+EnvironmentFile=-/etc/sapcontrol-exporter.env
+ExecStart=/usr/bin/python3 /usr/local/bin/sapcontrol_exporter.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
