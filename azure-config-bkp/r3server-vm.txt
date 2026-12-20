@@ -1,0 +1,88 @@
+additionalCapabilities:
+  hibernationEnabled: false
+diagnosticsProfile:
+  bootDiagnostics:
+    enabled: true
+etag: '"214"'
+fqdns: ''
+hardwareProfile:
+  vmSize: Standard_B2ls_v2
+  vmSizeProperties:
+    vCPUsAvailable: 1
+    vCPUsPerCore: 1
+id: /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/datapipeline_group/providers/Microsoft.Compute/virtualMachines/r3server
+identity:
+  principalId: c185364a-56e8-4701-9a44-0f8f0a73c60e
+  tenantId: 7cbf90cf-b4f2-4c84-87df-bdf7797486b5
+  type: SystemAssigned
+location: southeastasia
+macAddresses: 70-A8-A5-48-95-C5
+name: r3server
+networkProfile:
+  networkInterfaces:
+  - deleteOption: Delete
+    id: /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/datapipeline_group/providers/Microsoft.Network/networkInterfaces/r3server54_z2
+    resourceGroup: datapipeline_group
+osProfile:
+  adminUsername: r3user
+  allowExtensionOperations: true
+  computerName: r3server
+  linuxConfiguration:
+    disablePasswordAuthentication: false
+    patchSettings:
+      assessmentMode: ImageDefault
+      patchMode: ImageDefault
+    provisionVMAgent: true
+  requireGuestProvisionSignal: true
+  secrets: []
+powerState: VM running
+privateIps: 172.16.0.4
+provisioningState: Succeeded
+publicIps: 20.205.155.178
+resourceGroup: datapipeline_group
+resources:
+- autoUpgradeMinorVersion: true
+  id: /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/datapipeline_group/providers/Microsoft.Compute/virtualMachines/r3server/extensions/AADSSHLoginForLinux
+  location: southeastasia
+  name: AADSSHLoginForLinux
+  provisioningState: Succeeded
+  publisher: Microsoft.Azure.ActiveDirectory
+  resourceGroup: datapipeline_group
+  typeHandlerVersion: '1.0'
+  typePropertiesType: AADSSHLoginForLinux
+- autoUpgradeMinorVersion: true
+  id: /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/datapipeline_group/providers/Microsoft.Compute/virtualMachines/r3server/extensions/enablevmAccess
+  location: southeastasia
+  name: enablevmAccess
+  provisioningState: Succeeded
+  publisher: Microsoft.OSTCExtensions
+  resourceGroup: datapipeline_group
+  typeHandlerVersion: '1.5'
+  typePropertiesType: VMAccessForLinux
+securityProfile:
+  securityType: Standard
+storageProfile:
+  dataDisks: []
+  diskControllerType: SCSI
+  imageReference:
+    exactVersion: 2026.06.05
+    offer: sles-15-sp5-basic
+    publisher: suse
+    sku: gen2
+    version: latest
+  osDisk:
+    caching: ReadWrite
+    createOption: FromImage
+    deleteOption: Delete
+    diskSizeGB: 128
+    managedDisk:
+      id: /subscriptions/cedc5e01-c693-4b4e-8ccb-ce00f973a598/resourceGroups/DATAPIPELINE_GROUP/providers/Microsoft.Compute/disks/r3server_OsDisk_1_30034587164848a4a5a956fe4671510c
+      resourceGroup: DATAPIPELINE_GROUP
+      storageAccountType: Standard_LRS
+    name: r3server_OsDisk_1_30034587164848a4a5a956fe4671510c
+    osType: Linux
+timeCreated: '2026-06-16T22:24:08.8194498+00:00'
+type: Microsoft.Compute/virtualMachines
+vmId: 879f23cf-b795-4dfa-9104-f0a18dd474f6
+zones:
+- '2'
