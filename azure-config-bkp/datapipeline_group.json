@@ -1,0 +1,1981 @@
+WARNING: Export template operation completed with errors. Some resources were not exported. Please see details for more information.
+ERROR: Could not get resources of the type 'Microsoft.Storage/storageAccounts/blobServices'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'Microsoft.Storage/storageAccounts/queueServices'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'Microsoft.Storage/storageAccounts/tableServices'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'Microsoft.Storage/storageAccounts/inventoryPolicies'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'Microsoft.Storage/storageAccounts/advancedPlatformMetrics'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'Microsoft.RecoveryServices/vaults/certificates'. Resources of this type will not be exported.
+ERROR: Could not get resources of the type 'Microsoft.RecoveryServices/vaults/extendedInformation'. Resources of this type will not be exported.
+ERROR: Virtual machine extension 'Microsoft:2EAzure:2EActiveDirectory-AADSSHLoginForLinux' is not supported for template export.
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "bastionHosts_vnet_southeastasia_bastion_name": {
+      "type": "String"
+    },
+    "extensions_enablevmAccess_expiration": {
+      "type": "SecureString"
+    },
+    "extensions_enablevmAccess_password": {
+      "type": "SecureString"
+    },
+    "extensions_enablevmAccess_remove_user": {
+      "type": "SecureString"
+    },
+    "extensions_enablevmAccess_reset_ssh": {
+      "type": "SecureString"
+    },
+    "extensions_enablevmAccess_ssh_key": {
+      "type": "SecureString"
+    },
+    "extensions_enablevmAccess_username": {
+      "type": "SecureString"
+    },
+    "networkInterfaces_r3server54_z2_name": {
+      "type": "String"
+    },
+    "networkInterfaces_r3server_tf_nic_name": {
+      "type": "String"
+    },
+    "networkSecurityGroups_datapipelineserver_nsg_name": {
+      "type": "String"
+    },
+    "networkSecurityGroups_datapipelinserver_nsg_name": {
+      "type": "String"
+    },
+    "networkSecurityGroups_loginvm_nsg_name": {
+      "type": "String"
+    },
+    "networkSecurityGroups_r3server3_nsg_name": {
+      "type": "String"
+    },
+    "networkSecurityGroups_r3server_nsg_name": {
+      "type": "String"
+    },
+    "networkSecurityGroups_r3server_tf_nsg_name": {
+      "type": "String"
+    },
+    "privateDnsZones_privatelink_file_core_windows_net_name": {
+      "type": "String"
+    },
+    "publicIPAddresses_pip_vnet_southeastasia_southeastasia_snet_southeastasia_1_name": {
+      "type": "String"
+    },
+    "publicIPAddresses_r3server_tf_ip_name": {
+      "type": "String"
+    },
+    "storageAccounts_2024mt03598_name": {
+      "type": "String"
+    },
+    "storageAccounts_r3mediastorage_name": {
+      "type": "String"
+    },
+    "vaults_vault_mqk64sl4_name": {
+      "type": "String"
+    },
+    "virtualMachines_r3server_name": {
+      "type": "String"
+    },
+    "virtualMachines_r3server_tf_name": {
+      "type": "String"
+    },
+    "virtualNetworks_r3server3_vnet_name": {
+      "type": "String"
+    },
+    "virtualNetworks_vnet_eastasia_1_name": {
+      "type": "String"
+    },
+    "virtualNetworks_vnet_southeastasia_1_name": {
+      "type": "String"
+    },
+    "virtualNetworks_vnet_southeastasia_name": {
+      "type": "String"
+    }
+  },
+  "resources": [
+    {
+      "apiVersion": "2026-03-01",
+      "location": "southeastasia",
+      "name": "[parameters('networkSecurityGroups_datapipelineserver_nsg_name')]",
+      "properties": {
+        "securityRules": [
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_datapipelineserver_nsg_name'), 'RDP')]",
+            "name": "RDP",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "3389",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 300,
+              "protocol": "TCP",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          }
+        ]
+      },
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "southeastasia",
+      "name": "[parameters('networkSecurityGroups_datapipelinserver_nsg_name')]",
+      "properties": {
+        "securityRules": [
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_datapipelinserver_nsg_name'), 'SSH')]",
+            "name": "SSH",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "22",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 300,
+              "protocol": "TCP",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_datapipelinserver_nsg_name'), 'inbound')]",
+            "name": "inbound",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRanges": [
+                "4200",
+                "5000",
+                "8000"
+              ],
+              "direction": "Inbound",
+              "priority": 310,
+              "protocol": "*",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          }
+        ]
+      },
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "eastasia",
+      "name": "[parameters('networkSecurityGroups_loginvm_nsg_name')]",
+      "properties": {
+        "securityRules": [
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_loginvm_nsg_name'), 'RDP')]",
+            "name": "RDP",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "3389",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 300,
+              "protocol": "Tcp",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          }
+        ]
+      },
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "eastasia",
+      "name": "[parameters('networkSecurityGroups_r3server3_nsg_name')]",
+      "properties": {
+        "securityRules": [
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server3_nsg_name'), 'SSH')]",
+            "name": "SSH",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "22",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 300,
+              "protocol": "TCP",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server3_nsg_name'), 'inbound_allow')]",
+            "name": "inbound_allow",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "*",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 310,
+              "protocol": "*",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          }
+        ]
+      },
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "southeastasia",
+      "name": "[parameters('networkSecurityGroups_r3server_nsg_name')]",
+      "properties": {
+        "securityRules": [
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'ssh')]",
+            "name": "ssh",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "22",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 1010,
+              "protocol": "TCP",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'SAPSUM')]",
+            "name": "SAPSUM",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "4237",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 102,
+              "protocol": "*",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'IPALLOW')]",
+            "name": "IPALLOW",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "22",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 1030,
+              "protocol": "TCP",
+              "sourceAddressPrefix": "168.63.129.16",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'Ipallow1')]",
+            "name": "Ipallow1",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "22",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 100,
+              "protocol": "TCP",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'https')]",
+            "name": "https",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "443",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 1040,
+              "protocol": "TCP",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'SAPGUI')]",
+            "name": "SAPGUI",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "3200",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 105,
+              "protocol": "TCP",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'SAPMSG')]",
+            "name": "SAPMSG",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "3600",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 1050,
+              "protocol": "TCP",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'Allow_Azure_Platform_Bastion')]",
+            "name": "Allow_Azure_Platform_Bastion",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "22",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 1060,
+              "protocol": "*",
+              "sourceAddressPrefix": "168.63.129.16",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'Allow_SAP_GUI_Inbound')]",
+            "name": "Allow_SAP_GUI_Inbound",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRanges": [
+                "3200-3299",
+                "3600",
+                "3300-3399"
+              ],
+              "direction": "Inbound",
+              "priority": 900,
+              "protocol": "TCP",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'Allow_SAP_WEB_GUI_Inbound')]",
+            "name": "Allow_SAP_WEB_GUI_Inbound",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRanges": [
+                "8000",
+                "44300"
+              ],
+              "direction": "Inbound",
+              "priority": 1070,
+              "protocol": "*",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'Allow_SAP_Web_MC_Inbound')]",
+            "name": "Allow_SAP_Web_MC_Inbound",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRanges": [
+                "50013",
+                "50014"
+              ],
+              "direction": "Inbound",
+              "priority": 1080,
+              "protocol": "*",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'Allow_SSH_Inbound')]",
+            "name": "Allow_SSH_Inbound",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "168.63.129.16",
+              "destinationAddressPrefixes": [],
+              "destinationPortRange": "22",
+              "destinationPortRanges": [],
+              "direction": "Inbound",
+              "priority": 101,
+              "protocol": "*",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          },
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_nsg_name'), 'Allow_SSH_MSTSC_Inbound')]",
+            "name": "Allow_SSH_MSTSC_Inbound",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRanges": [
+                "22",
+                "3389"
+              ],
+              "direction": "Inbound",
+              "priority": 1090,
+              "protocol": "*",
+              "sourceAddressPrefix": "168.63.129.16",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          }
+        ]
+      },
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "southeastasia",
+      "name": "[parameters('networkSecurityGroups_r3server_tf_nsg_name')]",
+      "properties": {
+        "securityRules": [
+          {
+            "id": "[resourceId('Microsoft.Network/networkSecurityGroups/securityRules', parameters('networkSecurityGroups_r3server_tf_nsg_name'), 'Allow-SSH-and-Monitoring')]",
+            "name": "Allow-SSH-and-Monitoring",
+            "properties": {
+              "access": "Allow",
+              "destinationAddressPrefix": "*",
+              "destinationAddressPrefixes": [],
+              "destinationPortRanges": [
+                "9090",
+                "22",
+                "3000",
+                "9093"
+              ],
+              "direction": "Inbound",
+              "priority": 1001,
+              "protocol": "Tcp",
+              "sourceAddressPrefix": "*",
+              "sourceAddressPrefixes": [],
+              "sourcePortRange": "*",
+              "sourcePortRanges": []
+            }
+          }
+        ]
+      },
+      "type": "Microsoft.Network/networkSecurityGroups"
+    },
+    {
+      "apiVersion": "2024-06-01",
+      "location": "global",
+      "name": "[parameters('privateDnsZones_privatelink_file_core_windows_net_name')]",
+      "properties": {},
+      "type": "Microsoft.Network/privateDnsZones"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "southeastasia",
+      "name": "[parameters('publicIPAddresses_pip_vnet_southeastasia_southeastasia_snet_southeastasia_1_name')]",
+      "properties": {
+        "ddosSettings": {
+          "protectionMode": "VirtualNetworkInherited"
+        },
+        "idleTimeoutInMinutes": 4,
+        "ipAddress": "20.205.155.178",
+        "ipTags": [],
+        "publicIPAddressVersion": "IPv4",
+        "publicIPAllocationMethod": "Static"
+      },
+      "sku": {
+        "name": "Standard",
+        "tier": "Regional"
+      },
+      "type": "Microsoft.Network/publicIPAddresses"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "southeastasia",
+      "name": "[parameters('publicIPAddresses_r3server_tf_ip_name')]",
+      "properties": {
+        "ddosSettings": {
+          "protectionMode": "VirtualNetworkInherited"
+        },
+        "idleTimeoutInMinutes": 4,
+        "ipAddress": "172.188.80.23",
+        "ipTags": [],
+        "publicIPAddressVersion": "IPv4",
+        "publicIPAllocationMethod": "Static"
+      },
+      "sku": {
+        "name": "Standard",
+        "tier": "Regional"
+      },
+      "type": "Microsoft.Network/publicIPAddresses",
+      "zones": [
+        "2"
+      ]
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "eastasia",
+      "name": "[parameters('virtualNetworks_r3server3_vnet_name')]",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "10.0.0.0/16"
+          ]
+        },
+        "enableDdosProtection": false,
+        "privateEndpointVNetPolicies": "Disabled",
+        "subnets": [
+          {
+            "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_r3server3_vnet_name'), 'default')]",
+            "name": "default",
+            "properties": {
+              "addressPrefix": "10.0.0.0/24",
+              "delegations": [],
+              "privateEndpointNetworkPolicies": "Disabled",
+              "privateLinkServiceNetworkPolicies": "Enabled"
+            }
+          }
+        ],
+        "virtualNetworkPeerings": []
+      },
+      "type": "Microsoft.Network/virtualNetworks"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "eastasia",
+      "name": "[parameters('virtualNetworks_vnet_eastasia_1_name')]",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "172.16.0.0/16"
+          ]
+        },
+        "enableDdosProtection": false,
+        "privateEndpointVNetPolicies": "Disabled",
+        "subnets": [
+          {
+            "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_vnet_eastasia_1_name'), 'snet-eastasia-1')]",
+            "name": "snet-eastasia-1",
+            "properties": {
+              "addressPrefixes": [
+                "172.16.0.0/24"
+              ],
+              "delegations": [],
+              "privateEndpointNetworkPolicies": "Disabled",
+              "privateLinkServiceNetworkPolicies": "Enabled"
+            }
+          }
+        ],
+        "virtualNetworkPeerings": []
+      },
+      "type": "Microsoft.Network/virtualNetworks"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "southeastasia",
+      "name": "[parameters('virtualNetworks_vnet_southeastasia_name')]",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "172.16.0.0/16"
+          ]
+        },
+        "enableDdosProtection": false,
+        "privateEndpointVNetPolicies": "Disabled",
+        "subnets": [
+          {
+            "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_vnet_southeastasia_name'), 'snet-southeastasia-1')]",
+            "name": "snet-southeastasia-1",
+            "properties": {
+              "addressPrefixes": [
+                "172.16.0.0/24"
+              ],
+              "delegations": [],
+              "privateEndpointNetworkPolicies": "Disabled",
+              "privateLinkServiceNetworkPolicies": "Enabled"
+            }
+          }
+        ],
+        "virtualNetworkPeerings": []
+      },
+      "type": "Microsoft.Network/virtualNetworks"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "location": "southeastasia",
+      "name": "[parameters('virtualNetworks_vnet_southeastasia_1_name')]",
+      "properties": {
+        "addressSpace": {
+          "addressPrefixes": [
+            "172.17.0.0/16"
+          ]
+        },
+        "enableDdosProtection": false,
+        "privateEndpointVNetPolicies": "Disabled",
+        "subnets": [
+          {
+            "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_vnet_southeastasia_1_name'), 'snet-southeastasia-1')]",
+            "name": "snet-southeastasia-1",
+            "properties": {
+              "addressPrefixes": [
+                "172.17.0.0/24"
+              ],
+              "delegations": [],
+              "privateEndpointNetworkPolicies": "Disabled",
+              "privateLinkServiceNetworkPolicies": "Enabled"
+            }
+          }
+        ],
+        "virtualNetworkPeerings": []
+      },
+      "type": "Microsoft.Network/virtualNetworks"
+    },
+    {
+      "apiVersion": "2026-08-31-preview",
+      "location": "southeastasia",
+      "name": "[parameters('vaults_vault_mqk64sl4_name')]",
+      "properties": {
+        "publicNetworkAccess": "Enabled",
+        "redundancySettings": {
+          "crossRegionRestore": "Disabled",
+          "standardTierStorageRedundancy": "GeoRedundant"
+        },
+        "regionOfChoiceSettings": {
+          "status": "Disabled"
+        },
+        "restoreSettings": {
+          "crossSubscriptionRestoreSettings": {
+            "crossSubscriptionRestoreState": "Enabled"
+          }
+        },
+        "securitySettings": {
+          "softDeleteSettings": {
+            "enhancedSecurityState": "Enabled",
+            "softDeleteRetentionPeriodInDays": 14,
+            "softDeleteState": "Enabled"
+          },
+          "sourceScanConfiguration": {
+            "state": "Disabled"
+          }
+        }
+      },
+      "sku": {
+        "name": "RS0",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.RecoveryServices/vaults"
+    },
+    {
+      "apiVersion": "2026-09-01",
+      "kind": "StorageV2",
+      "location": "southeastasia",
+      "name": "[parameters('storageAccounts_2024mt03598_name')]",
+      "properties": {
+        "accessTier": "Hot",
+        "allowBlobPublicAccess": false,
+        "allowCrossTenantDelegationSas": false,
+        "allowCrossTenantReplication": false,
+        "encryption": {
+          "keySource": "Microsoft.Storage",
+          "services": {
+            "blob": {
+              "enabled": true,
+              "keyType": "Account"
+            },
+            "file": {
+              "enabled": true,
+              "keyType": "Account"
+            }
+          }
+        },
+        "minimumTlsVersion": "TLS1_2",
+        "networkAcls": {
+          "bypass": "None",
+          "defaultAction": "Allow",
+          "ipRules": [],
+          "ipv6Rules": [],
+          "virtualNetworkRules": []
+        },
+        "supportsHttpsTrafficOnly": true
+      },
+      "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts"
+    },
+    {
+      "apiVersion": "2026-09-01",
+      "kind": "FileStorage",
+      "location": "southeastasia",
+      "name": "[parameters('storageAccounts_r3mediastorage_name')]",
+      "properties": {
+        "allowBlobPublicAccess": false,
+        "allowCrossTenantDelegationSas": false,
+        "allowCrossTenantReplication": false,
+        "allowSharedKeyAccess": true,
+        "defaultToOAuthAuthentication": false,
+        "dnsEndpointType": "Standard",
+        "dualStackEndpointPreference": {
+          "publishIpv6Endpoint": false
+        },
+        "encryption": {
+          "keySource": "Microsoft.Storage",
+          "requireInfrastructureEncryption": false,
+          "services": {
+            "blob": {
+              "enabled": true,
+              "keyType": "Account"
+            },
+            "file": {
+              "enabled": true,
+              "keyType": "Account"
+            }
+          }
+        },
+        "largeFileSharesState": "Enabled",
+        "minimumTlsVersion": "TLS1_2",
+        "networkAcls": {
+          "bypass": "AzureServices",
+          "defaultAction": "Allow",
+          "ipRules": [],
+          "ipv6Rules": [],
+          "virtualNetworkRules": []
+        },
+        "publicNetworkAccess": "Enabled",
+        "supportsHttpsTrafficOnly": true
+      },
+      "sku": {
+        "name": "StandardV2_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts"
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_r3server54_z2_name'))]"
+      ],
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "location": "southeastasia",
+      "name": "[parameters('virtualMachines_r3server_name')]",
+      "properties": {
+        "additionalCapabilities": {
+          "hibernationEnabled": false
+        },
+        "diagnosticsProfile": {
+          "bootDiagnostics": {
+            "enabled": true
+          }
+        },
+        "hardwareProfile": {
+          "vmSize": "Standard_B2ls_v2",
+          "vmSizeProperties": {
+            "vCPUsAvailable": 1,
+            "vCPUsPerCore": 1
+          }
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_r3server54_z2_name'))]",
+              "properties": {
+                "deleteOption": "Delete"
+              }
+            }
+          ]
+        },
+        "osProfile": {
+          "adminUsername": "r3user",
+          "allowExtensionOperations": true,
+          "computerName": "[parameters('virtualMachines_r3server_name')]",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": false,
+            "patchSettings": {
+              "assessmentMode": "ImageDefault",
+              "patchMode": "ImageDefault"
+            },
+            "provisionVMAgent": true
+          },
+          "requireGuestProvisionSignal": true,
+          "secrets": []
+        },
+        "securityProfile": {
+          "securityType": "Standard"
+        },
+        "storageProfile": {
+          "dataDisks": [],
+          "diskControllerType": "SCSI",
+          "imageReference": {
+            "offer": "sles-15-sp5-basic",
+            "publisher": "suse",
+            "sku": "gen2",
+            "version": "latest"
+          },
+          "osDisk": {
+            "caching": "ReadWrite",
+            "createOption": "FromImage",
+            "deleteOption": "Delete",
+            "diskSizeGB": 128,
+            "managedDisk": {
+              "id": "[resourceId('Microsoft.Compute/disks', concat(parameters('virtualMachines_r3server_name'), '_OsDisk_1_30034587164848a4a5a956fe4671510c'))]",
+              "storageAccountType": "Standard_LRS"
+            },
+            "name": "[concat(parameters('virtualMachines_r3server_name'), '_OsDisk_1_30034587164848a4a5a956fe4671510c')]",
+            "osType": "Linux"
+          }
+        }
+      },
+      "type": "Microsoft.Compute/virtualMachines",
+      "zones": [
+        "2"
+      ]
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_r3server_tf_nic_name'))]"
+      ],
+      "identity": {
+        "type": "SystemAssigned"
+      },
+      "location": "southeastasia",
+      "name": "[parameters('virtualMachines_r3server_tf_name')]",
+      "properties": {
+        "diagnosticsProfile": {
+          "bootDiagnostics": {
+            "enabled": true
+          }
+        },
+        "extensionsTimeBudget": "PT1H30M",
+        "hardwareProfile": {
+          "vmSize": "Standard_B2ls_v2"
+        },
+        "networkProfile": {
+          "networkInterfaces": [
+            {
+              "id": "[resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_r3server_tf_nic_name'))]",
+              "properties": {
+                "primary": true
+              }
+            }
+          ]
+        },
+        "osProfile": {
+          "adminUsername": "r3user",
+          "allowExtensionOperations": true,
+          "computerName": "[parameters('virtualMachines_r3server_tf_name')]",
+          "linuxConfiguration": {
+            "disablePasswordAuthentication": false,
+            "patchSettings": {
+              "assessmentMode": "ImageDefault",
+              "patchMode": "ImageDefault"
+            },
+            "provisionVMAgent": true,
+            "ssh": {
+              "publicKeys": []
+            }
+          },
+          "requireGuestProvisionSignal": true,
+          "secrets": []
+        },
+        "priority": "Regular",
+        "securityProfile": {
+          "securityType": "Standard"
+        },
+        "storageProfile": {
+          "dataDisks": [],
+          "diskControllerType": "SCSI",
+          "imageReference": {
+            "offer": "sles-15-sp5-basic",
+            "publisher": "suse",
+            "sku": "gen2",
+            "version": "latest"
+          },
+          "osDisk": {
+            "caching": "ReadWrite",
+            "createOption": "FromImage",
+            "deleteOption": "Detach",
+            "diskSizeGB": 30,
+            "managedDisk": {
+              "id": "[resourceId('Microsoft.Compute/disks', concat(parameters('virtualMachines_r3server_tf_name'), '-osdisk'))]",
+              "storageAccountType": "Standard_LRS"
+            },
+            "name": "[concat(parameters('virtualMachines_r3server_tf_name'), '-osdisk')]",
+            "osType": "Linux",
+            "writeAcceleratorEnabled": false
+          }
+        }
+      },
+      "type": "Microsoft.Compute/virtualMachines",
+      "zones": [
+        "2"
+      ]
+    },
+    {
+      "apiVersion": "2026-04-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Compute/virtualMachines', parameters('virtualMachines_r3server_name'))]"
+      ],
+      "location": "southeastasia",
+      "name": "[concat(parameters('virtualMachines_r3server_name'), '/enablevmAccess')]",
+      "properties": {
+        "autoUpgradeMinorVersion": true,
+        "protectedSettings": {
+          "expiration": "[parameters('extensions_enablevmAccess_expiration')]",
+          "password": "[parameters('extensions_enablevmAccess_password')]",
+          "remove_user": "[parameters('extensions_enablevmAccess_remove_user')]",
+          "reset_ssh": "[parameters('extensions_enablevmAccess_reset_ssh')]",
+          "ssh_key": "[parameters('extensions_enablevmAccess_ssh_key')]",
+          "username": "[parameters('extensions_enablevmAccess_username')]"
+        },
+        "publisher": "Microsoft.OSTCExtensions",
+        "settings": {},
+        "type": "VMAccessForLinux",
+        "typeHandlerVersion": "1.5"
+      },
+      "type": "Microsoft.Compute/virtualMachines/extensions"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworks_vnet_southeastasia_name'))]"
+      ],
+      "location": "southeastasia",
+      "name": "[parameters('bastionHosts_vnet_southeastasia_bastion_name')]",
+      "properties": {
+        "dnsName": "omnibrain.southeastasia.bastionglobal.azure.com",
+        "ipConfigurations": [],
+        "scaleUnits": 2,
+        "virtualNetwork": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworks_vnet_southeastasia_name'))]"
+        }
+      },
+      "sku": {
+        "name": "Developer"
+      },
+      "type": "Microsoft.Network/bastionHosts"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/Allow_Azure_Platform_Bastion')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "22",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 1060,
+        "protocol": "*",
+        "sourceAddressPrefix": "168.63.129.16",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/Allow_SAP_GUI_Inbound')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRanges": [
+          "3200-3299",
+          "3600",
+          "3300-3399"
+        ],
+        "direction": "Inbound",
+        "priority": 900,
+        "protocol": "TCP",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/Allow_SAP_WEB_GUI_Inbound')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRanges": [
+          "8000",
+          "44300"
+        ],
+        "direction": "Inbound",
+        "priority": 1070,
+        "protocol": "*",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/Allow_SAP_Web_MC_Inbound')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRanges": [
+          "50013",
+          "50014"
+        ],
+        "direction": "Inbound",
+        "priority": 1080,
+        "protocol": "*",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/Allow_SSH_Inbound')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "168.63.129.16",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "22",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 101,
+        "protocol": "*",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/Allow_SSH_MSTSC_Inbound')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRanges": [
+          "22",
+          "3389"
+        ],
+        "direction": "Inbound",
+        "priority": 1090,
+        "protocol": "*",
+        "sourceAddressPrefix": "168.63.129.16",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_tf_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_tf_nsg_name'), '/Allow-SSH-and-Monitoring')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRanges": [
+          "9090",
+          "22",
+          "3000",
+          "9093"
+        ],
+        "direction": "Inbound",
+        "priority": 1001,
+        "protocol": "Tcp",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/https')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "443",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 1040,
+        "protocol": "TCP",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_datapipelinserver_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_datapipelinserver_nsg_name'), '/inbound')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRanges": [
+          "4200",
+          "5000",
+          "8000"
+        ],
+        "direction": "Inbound",
+        "priority": 310,
+        "protocol": "*",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server3_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server3_nsg_name'), '/inbound_allow')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "*",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 310,
+        "protocol": "*",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/IPALLOW')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "22",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 1030,
+        "protocol": "TCP",
+        "sourceAddressPrefix": "168.63.129.16",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/Ipallow1')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "22",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 100,
+        "protocol": "TCP",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_datapipelineserver_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_datapipelineserver_nsg_name'), '/RDP')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "3389",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 300,
+        "protocol": "TCP",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_loginvm_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_loginvm_nsg_name'), '/RDP')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "3389",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 300,
+        "protocol": "Tcp",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/SAPGUI')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "3200",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 105,
+        "protocol": "TCP",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/SAPMSG')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "3600",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 1050,
+        "protocol": "TCP",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/SAPSUM')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "4237",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 102,
+        "protocol": "*",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server_nsg_name'), '/ssh')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "22",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 1010,
+        "protocol": "TCP",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_datapipelinserver_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_datapipelinserver_nsg_name'), '/SSH')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "22",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 300,
+        "protocol": "TCP",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server3_nsg_name'))]"
+      ],
+      "name": "[concat(parameters('networkSecurityGroups_r3server3_nsg_name'), '/SSH')]",
+      "properties": {
+        "access": "Allow",
+        "destinationAddressPrefix": "*",
+        "destinationAddressPrefixes": [],
+        "destinationPortRange": "22",
+        "destinationPortRanges": [],
+        "direction": "Inbound",
+        "priority": 300,
+        "protocol": "TCP",
+        "sourceAddressPrefix": "*",
+        "sourceAddressPrefixes": [],
+        "sourcePortRange": "*",
+        "sourcePortRanges": []
+      },
+      "type": "Microsoft.Network/networkSecurityGroups/securityRules"
+    },
+    {
+      "apiVersion": "2024-06-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZones_privatelink_file_core_windows_net_name'))]"
+      ],
+      "name": "[concat(parameters('privateDnsZones_privatelink_file_core_windows_net_name'), '/@')]",
+      "properties": {
+        "soaRecord": {
+          "email": "azureprivatedns-host.microsoft.com",
+          "expireTime": 2419200,
+          "host": "azureprivatedns.net",
+          "minimumTtl": 10,
+          "refreshTime": 3600,
+          "retryTime": 300,
+          "serialNumber": 1
+        },
+        "ttl": 3600
+      },
+      "type": "Microsoft.Network/privateDnsZones/SOA"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworks_r3server3_vnet_name'))]"
+      ],
+      "name": "[concat(parameters('virtualNetworks_r3server3_vnet_name'), '/default')]",
+      "properties": {
+        "addressPrefix": "10.0.0.0/24",
+        "delegations": [],
+        "privateEndpointNetworkPolicies": "Disabled",
+        "privateLinkServiceNetworkPolicies": "Enabled"
+      },
+      "type": "Microsoft.Network/virtualNetworks/subnets"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworks_vnet_eastasia_1_name'))]"
+      ],
+      "name": "[concat(parameters('virtualNetworks_vnet_eastasia_1_name'), '/snet-eastasia-1')]",
+      "properties": {
+        "addressPrefixes": [
+          "172.16.0.0/24"
+        ],
+        "delegations": [],
+        "privateEndpointNetworkPolicies": "Disabled",
+        "privateLinkServiceNetworkPolicies": "Enabled"
+      },
+      "type": "Microsoft.Network/virtualNetworks/subnets"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworks_vnet_southeastasia_name'))]"
+      ],
+      "name": "[concat(parameters('virtualNetworks_vnet_southeastasia_name'), '/snet-southeastasia-1')]",
+      "properties": {
+        "addressPrefixes": [
+          "172.16.0.0/24"
+        ],
+        "delegations": [],
+        "privateEndpointNetworkPolicies": "Disabled",
+        "privateLinkServiceNetworkPolicies": "Enabled"
+      },
+      "type": "Microsoft.Network/virtualNetworks/subnets"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworks_vnet_southeastasia_1_name'))]"
+      ],
+      "name": "[concat(parameters('virtualNetworks_vnet_southeastasia_1_name'), '/snet-southeastasia-1')]",
+      "properties": {
+        "addressPrefixes": [
+          "172.17.0.0/24"
+        ],
+        "delegations": [],
+        "privateEndpointNetworkPolicies": "Disabled",
+        "privateLinkServiceNetworkPolicies": "Enabled"
+      },
+      "type": "Microsoft.Network/virtualNetworks/subnets"
+    },
+    {
+      "apiVersion": "2026-08-31-preview",
+      "dependsOn": [
+        "[resourceId('Microsoft.RecoveryServices/vaults', parameters('vaults_vault_mqk64sl4_name'))]"
+      ],
+      "name": "[concat(parameters('vaults_vault_mqk64sl4_name'), '/DailyPolicy-mqk64sqc')]",
+      "properties": {
+        "backupManagementType": "AzureStorage",
+        "protectedItemsCount": 0,
+        "retentionPolicy": {
+          "dailySchedule": {
+            "retentionDuration": {
+              "count": 30,
+              "durationType": "Days"
+            },
+            "retentionTimes": [
+              "2026-06-19T19:30:00Z"
+            ]
+          },
+          "retentionPolicyType": "LongTermRetentionPolicy"
+        },
+        "schedulePolicy": {
+          "schedulePolicyType": "SimpleSchedulePolicy",
+          "scheduleRunFrequency": "Daily",
+          "scheduleRunTimes": [
+            "2026-06-19T19:30:00Z"
+          ],
+          "scheduleWeeklyFrequency": 0
+        },
+        "timeZone": "UTC",
+        "workLoadType": "AzureFileShare"
+      },
+      "type": "Microsoft.RecoveryServices/vaults/backupPolicies"
+    },
+    {
+      "apiVersion": "2026-08-31-preview",
+      "dependsOn": [
+        "[resourceId('Microsoft.RecoveryServices/vaults', parameters('vaults_vault_mqk64sl4_name'))]"
+      ],
+      "name": "[concat(parameters('vaults_vault_mqk64sl4_name'), '/DefaultPolicy')]",
+      "properties": {
+        "backupManagementType": "AzureIaasVM",
+        "instantRPDetails": {},
+        "instantRpRetentionRangeInDays": 2,
+        "policyType": "V1",
+        "protectedItemsCount": 0,
+        "retentionPolicy": {
+          "dailySchedule": {
+            "retentionDuration": {
+              "count": 30,
+              "durationType": "Days"
+            },
+            "retentionTimes": [
+              "2026-06-19T10:00:00Z"
+            ]
+          },
+          "retentionPolicyType": "LongTermRetentionPolicy"
+        },
+        "schedulePolicy": {
+          "schedulePolicyType": "SimpleSchedulePolicy",
+          "scheduleRunFrequency": "Daily",
+          "scheduleRunTimes": [
+            "2026-06-19T10:00:00Z"
+          ],
+          "scheduleWeeklyFrequency": 0
+        },
+        "timeZone": "UTC"
+      },
+      "type": "Microsoft.RecoveryServices/vaults/backupPolicies"
+    },
+    {
+      "apiVersion": "2026-08-31-preview",
+      "dependsOn": [
+        "[resourceId('Microsoft.RecoveryServices/vaults', parameters('vaults_vault_mqk64sl4_name'))]"
+      ],
+      "name": "[concat(parameters('vaults_vault_mqk64sl4_name'), '/EnhancedPolicy')]",
+      "properties": {
+        "backupManagementType": "AzureIaasVM",
+        "instantRPDetails": {},
+        "instantRpRetentionRangeInDays": 2,
+        "policyType": "V2",
+        "protectedItemsCount": 0,
+        "retentionPolicy": {
+          "dailySchedule": {
+            "retentionDuration": {
+              "count": 30,
+              "durationType": "Days"
+            },
+            "retentionTimes": [
+              "2026-06-19T08:00:00Z"
+            ]
+          },
+          "retentionPolicyType": "LongTermRetentionPolicy"
+        },
+        "schedulePolicy": {
+          "hourlySchedule": {
+            "interval": 4,
+            "scheduleWindowDuration": 12,
+            "scheduleWindowStartTime": "2026-06-19T08:00:00Z"
+          },
+          "schedulePolicyType": "SimpleSchedulePolicyV2",
+          "scheduleRunFrequency": "Hourly"
+        },
+        "timeZone": "UTC"
+      },
+      "type": "Microsoft.RecoveryServices/vaults/backupPolicies"
+    },
+    {
+      "apiVersion": "2026-08-31-preview",
+      "dependsOn": [
+        "[resourceId('Microsoft.RecoveryServices/vaults', parameters('vaults_vault_mqk64sl4_name'))]"
+      ],
+      "name": "[concat(parameters('vaults_vault_mqk64sl4_name'), '/HourlyLogBackup')]",
+      "properties": {
+        "backupManagementType": "AzureWorkload",
+        "protectedItemsCount": 0,
+        "settings": {
+          "isCompression": false,
+          "issqlcompression": false,
+          "timeZone": "UTC"
+        },
+        "subProtectionPolicy": [
+          {
+            "policyType": "Full",
+            "retentionPolicy": {
+              "dailySchedule": {
+                "retentionDuration": {
+                  "count": 30,
+                  "durationType": "Days"
+                },
+                "retentionTimes": [
+                  "2026-06-19T10:00:00Z"
+                ]
+              },
+              "retentionPolicyType": "LongTermRetentionPolicy"
+            },
+            "schedulePolicy": {
+              "schedulePolicyType": "SimpleSchedulePolicy",
+              "scheduleRunFrequency": "Daily",
+              "scheduleRunTimes": [
+                "2026-06-19T10:00:00Z"
+              ],
+              "scheduleWeeklyFrequency": 0
+            }
+          },
+          {
+            "policyType": "Log",
+            "retentionPolicy": {
+              "retentionDuration": {
+                "count": 30,
+                "durationType": "Days"
+              },
+              "retentionPolicyType": "SimpleRetentionPolicy"
+            },
+            "schedulePolicy": {
+              "scheduleFrequencyInMins": 60,
+              "schedulePolicyType": "LogSchedulePolicy"
+            }
+          }
+        ],
+        "workLoadType": "SQLDataBase"
+      },
+      "type": "Microsoft.RecoveryServices/vaults/backupPolicies"
+    },
+    {
+      "apiVersion": "2026-08-31-preview",
+      "dependsOn": [
+        "[resourceId('Microsoft.RecoveryServices/vaults', parameters('vaults_vault_mqk64sl4_name'))]"
+      ],
+      "name": "[concat(parameters('vaults_vault_mqk64sl4_name'), '/defaultAlertSetting')]",
+      "properties": {
+        "customEmailAddresses": [],
+        "sendToOwners": "DoNotSend"
+      },
+      "type": "Microsoft.RecoveryServices/vaults/replicationAlertSettings"
+    },
+    {
+      "apiVersion": "2026-08-31-preview",
+      "dependsOn": [
+        "[resourceId('Microsoft.RecoveryServices/vaults', parameters('vaults_vault_mqk64sl4_name'))]"
+      ],
+      "name": "[concat(parameters('vaults_vault_mqk64sl4_name'), '/default')]",
+      "properties": {},
+      "type": "Microsoft.RecoveryServices/vaults/replicationVaultSettings"
+    },
+    {
+      "apiVersion": "2026-09-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_2024mt03598_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_2024mt03598_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        },
+        "deleteRetentionPolicy": {
+          "allowPermanentDelete": false,
+          "enabled": false
+        },
+        "staticWebsite": {
+          "enabled": false
+        }
+      },
+      "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts/blobServices"
+    },
+    {
+      "apiVersion": "2026-09-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_2024mt03598_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_2024mt03598_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        },
+        "protocolSettings": {
+          "smb": {}
+        },
+        "shareDeleteRetentionPolicy": {
+          "days": 7,
+          "enabled": true
+        }
+      },
+      "sku": {
+        "name": "Standard_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts/fileServices"
+    },
+    {
+      "apiVersion": "2026-09-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_r3mediastorage_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_r3mediastorage_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        },
+        "protocolSettings": {
+          "smb": {
+            "encryptionInTransit": {
+              "required": false
+            },
+            "multichannel": {
+              "enabled": false
+            }
+          }
+        },
+        "shareDeleteRetentionPolicy": {
+          "days": 14,
+          "enabled": true
+        }
+      },
+      "sku": {
+        "name": "StandardV2_LRS",
+        "tier": "Standard"
+      },
+      "type": "Microsoft.Storage/storageAccounts/fileServices"
+    },
+    {
+      "apiVersion": "2026-09-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_2024mt03598_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_2024mt03598_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        }
+      },
+      "type": "Microsoft.Storage/storageAccounts/queueServices"
+    },
+    {
+      "apiVersion": "2026-09-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_2024mt03598_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_2024mt03598_name'), '/default')]",
+      "properties": {
+        "cors": {
+          "corsRules": []
+        }
+      },
+      "type": "Microsoft.Storage/storageAccounts/tableServices"
+    },
+    {
+      "apiVersion": "2024-06-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZones_privatelink_file_core_windows_net_name'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworks_vnet_southeastasia_name'))]"
+      ],
+      "location": "global",
+      "name": "[concat(parameters('privateDnsZones_privatelink_file_core_windows_net_name'), '/b7cnqgfral54c')]",
+      "properties": {
+        "registrationEnabled": false,
+        "resolutionPolicy": "Default",
+        "virtualNetwork": {
+          "id": "[resourceId('Microsoft.Network/virtualNetworks', parameters('virtualNetworks_vnet_southeastasia_name'))]"
+        }
+      },
+      "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks"
+    },
+    {
+      "apiVersion": "2026-09-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Storage/storageAccounts/blobServices', parameters('storageAccounts_2024mt03598_name'), 'default')]",
+        "[resourceId('Microsoft.Storage/storageAccounts', parameters('storageAccounts_2024mt03598_name'))]"
+      ],
+      "name": "[concat(parameters('storageAccounts_2024mt03598_name'), '/default/tfstate')]",
+      "properties": {
+        "defaultEncryptionScope": "$account-encryption-key",
+        "denyEncryptionScopeOverride": false,
+        "immutableStorageWithVersioning": {
+          "enabled": false
+        },
+        "publicAccess": "None"
+      },
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_pip_vnet_southeastasia_southeastasia_snet_southeastasia_1_name'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_vnet_southeastasia_name'), 'snet-southeastasia-1')]",
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+      ],
+      "kind": "Regular",
+      "location": "southeastasia",
+      "name": "[parameters('networkInterfaces_r3server54_z2_name')]",
+      "properties": {
+        "auxiliaryMode": "None",
+        "auxiliarySku": "None",
+        "disableTcpStateTracking": false,
+        "dnsSettings": {
+          "dnsServers": []
+        },
+        "enableAcceleratedNetworking": true,
+        "enableIPForwarding": true,
+        "ipConfigurations": [
+          {
+            "id": "[concat(resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_r3server54_z2_name')), '/ipConfigurations/ipconfig1')]",
+            "name": "ipconfig1",
+            "properties": {
+              "primary": true,
+              "privateIPAddress": "172.16.0.4",
+              "privateIPAddressVersion": "IPv4",
+              "privateIPAllocationMethod": "Dynamic",
+              "publicIPAddress": {
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_pip_vnet_southeastasia_southeastasia_snet_southeastasia_1_name'))]"
+              },
+              "subnet": {
+                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_vnet_southeastasia_name'), 'snet-southeastasia-1')]"
+              }
+            }
+          }
+        ],
+        "networkSecurityGroup": {
+          "id": "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_nsg_name'))]"
+        },
+        "nicType": "Standard"
+      },
+      "type": "Microsoft.Network/networkInterfaces"
+    },
+    {
+      "apiVersion": "2026-03-01",
+      "dependsOn": [
+        "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_r3server_tf_ip_name'))]",
+        "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_vnet_southeastasia_name'), 'snet-southeastasia-1')]",
+        "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_tf_nsg_name'))]"
+      ],
+      "kind": "Regular",
+      "location": "southeastasia",
+      "name": "[parameters('networkInterfaces_r3server_tf_nic_name')]",
+      "properties": {
+        "auxiliaryMode": "None",
+        "auxiliarySku": "None",
+        "disableTcpStateTracking": false,
+        "dnsSettings": {
+          "dnsServers": []
+        },
+        "enableAcceleratedNetworking": false,
+        "enableIPForwarding": false,
+        "ipConfigurations": [
+          {
+            "id": "[concat(resourceId('Microsoft.Network/networkInterfaces', parameters('networkInterfaces_r3server_tf_nic_name')), '/ipConfigurations/ipconfig1')]",
+            "name": "ipconfig1",
+            "properties": {
+              "primary": true,
+              "privateIPAddress": "172.16.0.5",
+              "privateIPAddressVersion": "IPv4",
+              "privateIPAllocationMethod": "Dynamic",
+              "publicIPAddress": {
+                "id": "[resourceId('Microsoft.Network/publicIPAddresses', parameters('publicIPAddresses_r3server_tf_ip_name'))]"
+              },
+              "subnet": {
+                "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', parameters('virtualNetworks_vnet_southeastasia_name'), 'snet-southeastasia-1')]"
+              }
+            }
+          }
+        ],
+        "networkSecurityGroup": {
+          "id": "[resourceId('Microsoft.Network/networkSecurityGroups', parameters('networkSecurityGroups_r3server_tf_nsg_name'))]"
+        },
+        "nicType": "Standard"
+      },
+      "type": "Microsoft.Network/networkInterfaces"
+    }
+  ],
+  "variables": {}
+}
